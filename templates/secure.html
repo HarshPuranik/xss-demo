@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Attack & Prevention Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="/">Home</a>
+            <a href="/vulnerable">Vulnerable Demo</a>
+            <a href="/secure">Secured Demo</a>
+        </nav>
+
+        <header class="hero safe">
+            <h1>Secured Application — XSS Prevented</h1>
+            <p>This version escapes user input before rendering it in the browser.</p>
+        </header>
+
+        <section class="card">
+            <form method="get" action="/secure">
+                <label for="name">Enter your name</label>
+                <input id="name" name="name" type="text" placeholder="Type a name or test payload" value="{{ name }}">
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+
+        <section class="card output">
+            <h3>Greeting</h3>
+            <p>Hello {{ name }}</p>
+        </section>
+
+        <section class="card">
+            <h3>How Prevention Works</h3>
+            <p>User Input → HTML Escaping → Safe Text → Browser → Script Not Executed</p>
+        </section>
+
+        <section class="card">
+            <h3>Test the payload safely</h3>
+            <p class="payload"><code>&lt;script&gt;alert("XSS Demo")&lt;/script&gt;</code></p>
+            <p>The browser should display the text instead of executing the script.</p>
+        </section>
+    </div>
+</body>
+</html>

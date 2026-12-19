@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Attack & Prevention Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="/">Home</a>
+            <a href="/vulnerable">Vulnerable Demo</a>
+            <a href="/secure">Secured Demo</a>
+        </nav>
+
+        <header class="hero warning">
+            <h1>Vulnerable Application — XSS Possible</h1>
+            <p>Warning: This page intentionally demonstrates reflected XSS in a safe local-only environment.</p>
+        </header>
+
+        <section class="card">
+            <form method="get" action="/vulnerable">
+                <label for="name">Enter your name</label>
+                <input id="name" name="name" type="text" placeholder="Type a name or test payload" value="{{ name }}">
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+
+        <section class="card output">
+            <h3>Greeting</h3>
+            <p>Hello {{ name|safe }}</p>
+        </section>
+
+        <section class="card">
+            <h3>How the Attack Works</h3>
+            <p>User Input → Web Application → Unescaped HTML → Browser → JavaScript Executes</p>
+        </section>
+
+        <section class="card">
+            <h3>Try this harmless payload</h3>
+            <p class="payload"><code>&lt;script&gt;alert("XSS Demo")&lt;/script&gt;</code></p>
+            <p>Enter the payload in the input field and submit to see the alert execute.</p>
+        </section>
+    </div>
+</body>
+</html>

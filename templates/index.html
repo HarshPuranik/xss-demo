@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Attack & Prevention Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="/">Home</a>
+            <a href="/vulnerable">Vulnerable Demo</a>
+            <a href="/secure">Secured Demo</a>
+        </nav>
+
+        <header class="hero">
+            <h1>XSS Attack & Prevention Demo</h1>
+            <h2>Reflected XSS Demonstration</h2>
+        </header>
+
+        <section class="card">
+            <h3>Choose a demo mode</h3>
+            <p>This educational project demonstrates how a reflected XSS payload behaves in a vulnerable application and how proper escaping prevents the script from executing.</p>
+            <div class="demo-buttons">
+                <a class="button vulnerable" href="/vulnerable">Vulnerable Demo</a>
+                <a class="button secure" href="/secure">Secured Demo</a>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>How the Attack Works</h3>
+            <p>User Input → Web Application → Unescaped HTML → Browser → JavaScript Executes</p>
+        </section>
+
+        <section class="card">
+            <h3>How Prevention Works</h3>
+            <p>User Input → HTML Escaping → Safe Text → Browser → Script Not Executed</p>
+        </section>
+
+        <section class="card">
+            <h3>Comparison</h3>
+            <div class="compare-grid">
+                <div>
+                    <h4>Vulnerable:</h4>
+                    <ul>
+                        <li>User input is inserted directly into HTML.</li>
+                        <li>Browser may interpret malicious input as executable code.</li>
+                        <li>XSS can execute.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Secured:</h4>
+                    <ul>
+                        <li>User input is HTML-escaped.</li>
+                        <li>Browser treats the input as text.</li>
+                        <li>Script does not execute.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
