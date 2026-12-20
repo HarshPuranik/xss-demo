@@ -38,13 +38,13 @@ This project demonstrates:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Web-Application-Security.git
+git clone https://github.com/HarshPuranik/xss-demo.git
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd Web-Application-Security
+cd xss-demo
 ```
 
 ### 3. Install dependencies
